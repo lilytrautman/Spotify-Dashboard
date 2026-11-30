@@ -144,7 +144,7 @@ docker compose down                        # stop Airflow container
 <summary><strong>API Constraints & Privacy</strong></summary>
 
 - **Spotify Development Mode:** Spotify Dev Mode does not return genres, audio features, or track popularity (enriched instead via ReccoBeats and Deezer where available), caps recently played at 50 tracks per pull, and allows up to 5 registered accounts.
-- **Deezer popularity rank (known limitation):** Each track is enriched on Deezer only once (on first ingestion) rather than re-fetched on every twice-daily run, since Deezer has no batch ISRC endpoint and refreshing thousands of tracks per run adds heavy API overhead and rate-limit risk. Unlike audio features, Deezer's `rank` drifts over time (40–50% of sampled tracks changed over 5–10 days, though same-day values are stable), so `deezer_tracks.rank` is a point-in-time snapshot from when the track was enriched (or last manually refreshed) rather than a live score. In production, a separate weekly refresh DAG or periodic rank-snapshot table would keep ranks current.
+- **Deezer popularity rank (known limitation):** Tracks are enriched on Deezer once on first ingestion to avoid thousands of per-track API calls on every run. Because Deezer's `rank` drifts over time, stored values act as a point-in-time snapshot rather than a live score (in production, a weekly refresh DAG would keep them current).
 - **Time zones:** All timestamps are stored in UTC and converted to `America/Chicago` for daily snapshots, Airflow scheduling, and dashboard charts.
 - **Privacy:** `.env`, `tokens/`, and `data/` are gitignored so credentials, OAuth refresh tokens, and personal listening data never enter version control.
 
