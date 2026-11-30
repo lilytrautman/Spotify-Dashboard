@@ -224,8 +224,9 @@ def pull_deezer(tracks):
 def enrich(run_dir):
     """Look up audio features and Deezer data for this run's tracks not stored yet.
 
-    Audio features and Deezer data don't change, so only tracks not stored yet are
-    looked up. Tracks that got no match are asked again on the next run.
+    Only tracks not stored yet are looked up to keep scheduled runs fast (Deezer's
+    popularity rank drifts over time, so stored ranks act as a point-in-time snapshot).
+    Tracks that got no match are asked again on the next run.
     """
     tracks = unique_tracks(run_dir)
     have_features = stored_track_ids("audio_features")
