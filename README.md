@@ -10,6 +10,7 @@
 ![Flask](https://img.shields.io/badge/Flask-3.1-000000?style=flat-square&logo=flask&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-2.35-3F4F75?style=flat-square&logo=plotly&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 [Overview](#overview) · [Dashboard](#dashboard) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Details](#under-the-hood) · [Structure](#project-structure) · [Team](#team)
 
@@ -144,6 +145,7 @@ docker compose down                        # stop Airflow container
 <summary><strong>API Constraints & Privacy</strong></summary>
 
 - **Spotify Development Mode:** Spotify Dev Mode does not return genres, audio features, or track popularity (enriched instead via ReccoBeats and Deezer where available), caps recently played at 50 tracks per pull, and allows up to 5 registered accounts.
+- **Deezer popularity rank (known limitation):** Tracks are enriched on Deezer once on first ingestion to avoid thousands of per-track API calls on every run. Because Deezer's `rank` drifts over time, stored values act as a point-in-time snapshot rather than a live score (in production, a weekly refresh DAG would keep them current).
 - **Time zones:** All timestamps are stored in UTC and converted to `America/Chicago` for daily snapshots, Airflow scheduling, and dashboard charts.
 - **Privacy:** `.env`, `tokens/`, and `data/` are gitignored so credentials, OAuth refresh tokens, and personal listening data never enter version control.
 
@@ -173,9 +175,15 @@ docker compose down                        # stop Airflow container
 ├── Dockerfile                 # Airflow 3.3.2 (Python 3.13) + pinned packages
 ├── docker-compose.yml         # Single-container Airflow setup
 ├── requirements.txt           # Pinned Python dependencies
-└── .env.example               # Template for Spotify app credentials
+├── .env.example               # Template for Spotify app credentials
+├── PRODUCT.md                 # Dashboard product brief and design principles
+└── LICENSE                    # MIT License
 ```
 
 ## Team
 
 Alex Miller · Gloria Ye · Lily Trautman · Yash Ahlawat
+
+## License
+
+Released under the [MIT License](LICENSE).
