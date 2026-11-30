@@ -10,6 +10,7 @@
 ![Flask](https://img.shields.io/badge/Flask-3.1-000000?style=flat-square&logo=flask&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-2.35-3F4F75?style=flat-square&logo=plotly&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 [Overview](#overview) · [Dashboard](#dashboard) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Details](#under-the-hood) · [Structure](#project-structure) · [Team](#team)
 
@@ -174,9 +175,15 @@ docker compose down                        # stop Airflow container
 ├── Dockerfile                 # Airflow 3.3.2 (Python 3.13) + pinned packages
 ├── docker-compose.yml         # Single-container Airflow setup
 ├── requirements.txt           # Pinned Python dependencies
-└── .env.example               # Template for Spotify app credentials
+├── .env.example               # Template for Spotify app credentials
+├── PRODUCT.md                 # Dashboard product brief and design principles
+└── LICENSE                    # MIT License
 ```
 
 ## Team
 
 Alex Miller · Gloria Ye · Lily Trautman · Yash Ahlawat
+
+## License
+
+Released under the [MIT License](LICENSE).
